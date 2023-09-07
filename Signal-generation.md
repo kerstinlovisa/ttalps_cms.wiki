@@ -32,7 +32,7 @@ cmsenv
 Update `SimpleFlatTableProducerPlugins`:
 ```
 git-cms-addpkg PhysicsTools/NanoAOD
-cp {basepath to ttalps_cms}/ttalps_cms/MC_sample_production/LHEtoNanoAOD/SimpleFlatTableProducerPlugins.cc PhysicsTools/NanoAOD/plugins
+cp ../../ttalps_cms/MC_sample_production/LHEtoNanoAOD/SimpleFlatTableProducerPlugins.cc PhysicsTools/NanoAOD/plugins
 scram b –j
 ```
 To replace the already existing file.
