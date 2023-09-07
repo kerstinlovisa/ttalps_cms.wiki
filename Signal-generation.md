@@ -37,9 +37,11 @@ scram b –j
 ```
 To replace the already existing file.
 
-## one sample locally: 
+## Run one sample locally: 
 
 `./submit_fullsim_noCopy_ttalp.sh {part of lhe file} {subpart to be added to name} {mass} {#events in lhe filename} {#events to run}`
+
+This will create a tmp directory to store all files from each step, but the directory is when the last step is completed.
 
 ## Run one lhe file part on condor: 
 
@@ -59,3 +61,15 @@ In `submit_multiple_fullsim_ttalp.sh`, make sure to specify the parameters:
 * `flavour`
 * `nevents` as in input filename
 * `eventsperjob` = #events per job
+
+## Output files
+The MiniAOD and NanoAOD files are saved by default in the directories
+```
+{specified output path}/UL_MiniAOD/{specified file directory}/
+{specified output path}/UL_NanoAOD/{specified file directory}/
+```
+
+In `submit_fullsim_noCopy_ttalp.sh` there is an option to set `save_allsteps=True` - then all root-files created in each step will be saved as
+```
+{specified output path}/{specified file directory}/
+```
