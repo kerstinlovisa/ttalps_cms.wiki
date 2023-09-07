@@ -4,6 +4,9 @@ For plots there should be a config-file with all information and settings needed
 
 Using ttAlps for description:
 
+Run as:
+`ttalps_plotter.py ttalps_plotter_config.py`
+
 ## Plot config
 Look at `ttalps_plotter_config.py` in `standalone_scripts` for reference of names in the config file which is used on the plotting script.
 
