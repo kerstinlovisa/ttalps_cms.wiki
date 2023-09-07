@@ -2,6 +2,9 @@
 
 The histogramming should be set up such a way that you should able to only change the config-file when deciding on including/excluding histograms.
 
+## Histogrammer example
+run as `./histogrammer config/examples/histogrammer_config.py`
+
 ## Config-file
 In the config-file histograms the histograms should be categorized depending on how the input is obtained:
 * `defaultHistParams` are all histograms which are included by default in the input file (eg. collection Event and variable nMuon should be present by default)
