@@ -1,0 +1,60 @@
+Found in `MC_sample_production`
+
+# LHEproduction
+using files `run_production.py`, `run_production.sh` and `run_production.sub`
+
+Input arguments for`run_production.sh` and `run_production.sub` (in order first to last) (as given in `run_production.sub`)
+* `process` = tta for signal
+* `part` = part (for filename)
+* `n_events` = number of events to generate
+* `alp_mass` mass of signal ALP [GeV]
+* `ctau_0` = 0 for default lifetime from model, otherwise = ctau [mm]
+* `output-option` = LHE for LHE output only, = ROOT to run Pythia and get the output as ROOT file, = BOTH for both the LHE and ROOT files
+
+Arguments in `run_production.py`:
+* `username`
+
+# LHEtoNanoAOD
+
+The base run-scripts are `submit_fullsim_noCopy_ttalp.sh`, `submit_fullsim_noCopy_ttalp.sub`.
+
+## Set up to include displacedStandAloneMuons in NanoAOD:
+First need to include Track.h in SimpleFlatTableProducerPlugins:
+
+Using CMSSW_10_6_29 for the NanoAOD step: (all other CMSSW releases are set in the run script `submit_fullsim_noCopy_ttalp.sh` so we don't need to do anything ourselves for the other steps)
+```
+cmsrel CMSSW_10_6_29
+cd CMSSW_10_6_29/src
+cmsenv
+```
+
+Update `SimpleFlatTableProducerPlugins`:
+```
+git-cms-addpkg PhysicsTools/NanoAOD
+cp {basepath to ttalps_cms}/ttalps_cms/MC_sample_production/LHEtoNanoAOD/SimpleFlatTableProducerPlugins.cc PhysicsTools/NanoAOD/plugins
+scram b –j
+```
+To replace the already existing file.
+
+## one sample locally: 
+
+`./submit_fullsim_noCopy_ttalp.sh {part of lhe file} {subpart to be added to name} {mass} {#events in lhe filename} {#events to run}`
+
+## Run one lhe file part on condor: 
+
+Set values in submit_fullsim_noCopy_ttalp.sub, then
+
+`condor_submit submit_fullsim_noCopy_ttalp.sub`
+
+## Run more than one part of lhe files: 
+
+`./submit_multiple_fullsim_ttalp.sh`
+
+Which uses `submit_fullsim_noCopy_ttalp_template.sub`.
+
+In `submit_multiple_fullsim_ttalp.sh`, make sure to specify the parameters:
+* `masses` = vector with all mass values to run on
+* `ctau` = lifetime (as given in the input filename eg. "1e3") - might want to update to run over several ctaus instead (or also with) several masses
+* `flavour`
+* `nevents` as in input filename
+* `eventsperjob` = #events per job
