@@ -15,6 +15,7 @@ Arguments in `run_production.py`:
 * `username`
 
 # LHEtoNanoAOD
+To run on lxplus, one of the steps fails on naf.
 
 The base run-scripts are `submit_fullsim_noCopy_ttalp.sh`, `submit_fullsim_noCopy_ttalp.sub`.
 
