@@ -59,7 +59,7 @@ Which uses `submit_fullsim_noCopy_ttalp_template.sub`.
 
 In `submit_multiple_fullsim_ttalp.sh`, make sure to specify the parameters:
 * `masses` = vector with all mass values to run on
-* `ctau` = lifetime (as given in the input filename eg. "1e3") - might want to update to run over several ctaus instead (or also with) several masses
+* `ctau` = lifetime (as given in the input filename eg. "1e3"), or -1 for no specified lifetime in input - might want to update to run over several ctaus instead (or also with) several masses
 * `flavour`
 * `nevents` as in input filename
 * `eventsperjob` = #events per job
