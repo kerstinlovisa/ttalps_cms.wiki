@@ -123,3 +123,6 @@ And the output NanoAOD is given in `{specified output directory}/UL_NanoAOD/tta_
 ## Submit multiple LHE parts:
 Example for running on input LHE file with ALP mass 0.35 and ctau 1e3 mm, on input files with part=0-99 with 10000 events each:
 
+![image](https://github.com/kerstinlovisa/ttalps_cms/assets/62760237/76619fb4-6e20-41cd-8922-24599bb55422)
+
+This is the top part of the code in `submit_multiple_fullsim_ttalp.sh`.
