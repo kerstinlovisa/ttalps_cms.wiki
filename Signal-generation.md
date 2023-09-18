@@ -18,6 +18,9 @@ Example for creating ALP with mass 0.35 GeV and ctau 1e3 mm, with 10000 events a
 
 Arguments in `run_production.py`:
 * `username`
+* base_mg_card = "mg5_card_tta.dat"
+* base_pythia_card = "pythia8_card.dat"
+* base_param_card = "param_card.dat"
 
 # LHEtoNanoAOD
 To run on lxplus, one of the steps fails on naf.
@@ -27,12 +30,18 @@ The base run-scripts are `submit_fullsim_noCopy_ttalp.sh`, `submit_fullsim_noCop
 ### Arguments:
 Input arguments to set in `submit_fullsim_noCopy_ttalp.sub` or include when running `submit_fullsim_noCopy_ttalp.sh` locally:
 
-1. part of LHE file (as given in input LHE file name)
-2. subpart for output name
+1. subpart for output name
+2. part of LHE file (as given in input LHE file name)
 3. ALP mass
 4. Total number of events (as given in input name)
 5. Events/job = number of events to run per job - the simulation will skip the first events for subpart*events/job
 6. ctau as given in input name - or -1 if no ctau is specified
+
+Arguments to set in `submit_fullsim_noCopy_ttalp.sh`:
+
+* `input_dir`
+* `output_dir`
+* `save_allsteps` - if true all root files from all steps will be saved in `output_dir/{specified file directory}/`, if false only miniAOD and nanoAOD files are saved
 
 ## Set up to include displacedStandAloneMuons in NanoAOD:
 First need to include Track.h in SimpleFlatTableProducerPlugins:
@@ -54,25 +63,19 @@ To replace the already existing file.
 
 ## Run one sample locally: 
 
-`./submit_fullsim_noCopy_ttalp.sh {part of lhe file} {subpart to be added to name} {mass} {#events in lhe filename} {#events to run} {ctau}`
+`./submit_fullsim_noCopy_ttalp.sh {1. subpart} {2. part} {3. mass} {4. #events} {5. events/job} {6. ctau}`
+
+Arguments as given above.
 
 If no ctau was specified for the input put `{ctau}` = -1.
 
-This will create a tmp directory to store all files from each step, but the directory is when the last step is completed.
+This will create a tmp directory to store all files from each step, but the directory is deleted when the last step is completed.
 
 ## Run one lhe file part on condor: 
 
 Set values in submit_fullsim_noCopy_ttalp.sub, then
 
 `condor_submit submit_fullsim_noCopy_ttalp.sub`
-
-Example of `submit_fullsim_noCopy_ttalp.sub` for running on input file with ALP mass 0.35 and ctau 1e3 mm, on part 0 with 10000 total events. Here 100 output files will be generated with 1000 events each:
-
-![image](https://github.com/kerstinlovisa/ttalps_cms/assets/62760237/1b1a34df-71d2-4883-aa64-a3354a1167d1)
-
-Meaning the input name will be: `tta_mAlp-0p35GeV_ctau-1e3mm_nEvents-10000`
-
-And the output NanoAOD is given in `{specified output directory}/UL_NanoAOD/tta_mAlp-0p35GeV_ctau-1e3mm_nEvents-10000/` with files `tta_mAlp-0p35GeV_ctau-1e3mm_nEvents-10000_NanoAOD_{part}.root` with `{part}` = 0-99 with 1000 events each.
 
 ## Run more than one part of lhe files: 
 
@@ -96,7 +99,27 @@ output_dir/UL_MiniAOD/{specified file directory}/
 output_dir/UL_NanoAOD/{specified file directory}/
 ```
 
-In `submit_fullsim_noCopy_ttalp.sh` there is an option to set `save_allsteps=True` - then all root-files created in each step will be saved as
+## Example:
+Example for running on input LHE file with ALP mass 0.35 and ctau 1e3 mm, on part 3 with 10000 total events.
+
+The input file name should be: `tta_mAlp-0p35GeV_ctau-1e3mm_nEvents-10000_part-3`
+
+### Locally:
+
+For running 1 job on input file part 3, with subpart number 7 and 1000 events/job:
+
 ```
-output_dir/{specified file directory}/
+./submit_fullsim_noCopy_ttalp.sh 7 3 0.35 10000 1000 1e3
 ```
+This gives the output NanoAOD file: `tta_mAlp-0p35GeV_ctau-1e3mm_nEvents-10000_part-3_NanoAOD_7.root` with 1000 events. Meaning that the first 7*1000=7000 events in the input were skipped and the 1000 following events were running for this particular output file.
+
+### Condor:
+For running 100 jobs with subparts numbers 0-100 and 1000 events each:
+
+![image](https://github.com/kerstinlovisa/ttalps_cms/assets/62760237/e11c71ad-86fb-470d-93a6-a5f17cc0d2b1)
+
+And the output NanoAOD is given in `{specified output directory}/UL_NanoAOD/tta_mAlp-0p35GeV_ctau-1e3mm_nEvents-10000_part-3/` with files `tta_mAlp-0p35GeV_ctau-1e3mm_nEvents-10000_part-3_NanoAOD_{subpart}.root` with `{subpart}` = 0-99 with 1000 events each.
+
+## Submit multiple LHE parts:
+Example for running on input LHE file with ALP mass 0.35 and ctau 1e3 mm, on input files with part=0-99 with 10000 events each:
+
