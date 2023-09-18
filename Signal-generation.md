@@ -5,12 +5,12 @@ using files `run_production.py`, `run_production.sh` and `run_production.sub`
 
 ### Arguments:
 Input arguments for`run_production.sh` and `run_production.sub` (in order first to last) (as given in `run_production.sub`)
-* `process` = tta for signal
-* `part` = part (for filename)
-* `n_events` = number of events to generate
-* `alp_mass` mass of signal ALP [GeV]
-* `ctau_0` = 0 for default lifetime from model, otherwise = ctau [mm]
-* `output-option` = LHE for LHE output only, = ROOT to run Pythia and get the output as ROOT file, = BOTH for both the LHE and ROOT files
+1. `process` = tta for signal
+2. `part` = part (for filename)
+3. `n_events` = number of events to generate
+4. `alp_mass` mass of signal ALP [GeV]
+5. `ctau_0` = 0 for default lifetime from model, otherwise = ctau [mm]
+6. `output-option` = LHE for LHE output only, = ROOT to run Pythia and get the output as ROOT file, = BOTH for both the LHE and ROOT files
 
 Example for creating ALP with mass 0.35 GeV and ctau 1e3 mm, with 10000 events and in LHE output:
 ![image](https://github.com/kerstinlovisa/ttalps_cms/assets/62760237/333737f4-8db1-4c7b-96b8-90b7ef12f38f)
@@ -18,9 +18,9 @@ Example for creating ALP with mass 0.35 GeV and ctau 1e3 mm, with 10000 events a
 
 Arguments in `run_production.py`:
 * `username`
-* base_mg_card = "mg5_card_tta.dat"
-* base_pythia_card = "pythia8_card.dat"
-* base_param_card = "param_card.dat"
+* `base_mg_card = "mg5_card_tta.dat"`
+* `base_pythia_card = "pythia8_card.dat"`
+* `base_param_card = "param_card.dat"`
 
 # LHEtoNanoAOD
 To run on lxplus, one of the steps fails on naf.
