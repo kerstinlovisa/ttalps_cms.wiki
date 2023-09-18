@@ -3,6 +3,7 @@ Found in `MC_sample_production`
 # LHEproduction
 using files `run_production.py`, `run_production.sh` and `run_production.sub`
 
+### Arguments:
 Input arguments for`run_production.sh` and `run_production.sub` (in order first to last) (as given in `run_production.sub`)
 * `process` = tta for signal
 * `part` = part (for filename)
@@ -22,6 +23,16 @@ Arguments in `run_production.py`:
 To run on lxplus, one of the steps fails on naf.
 
 The base run-scripts are `submit_fullsim_noCopy_ttalp.sh`, `submit_fullsim_noCopy_ttalp.sub`.
+
+### Arguments:
+Input arguments to set in `submit_fullsim_noCopy_ttalp.sub` or include when running `submit_fullsim_noCopy_ttalp.sh` locally:
+
+1. part of LHE file (as given in input LHE file name)
+2. subpart for output name
+3. ALP mass
+4. Total number of events (as given in input name)
+5. Events/job = number of events to run per job - the simulation will skip the first events for subpart*events/job
+6. ctau as given in input name - or -1 if no ctau is specified
 
 ## Set up to include displacedStandAloneMuons in NanoAOD:
 First need to include Track.h in SimpleFlatTableProducerPlugins:
@@ -54,6 +65,14 @@ This will create a tmp directory to store all files from each step, but the dire
 Set values in submit_fullsim_noCopy_ttalp.sub, then
 
 `condor_submit submit_fullsim_noCopy_ttalp.sub`
+
+Example of `submit_fullsim_noCopy_ttalp.sub` for running on input file with ALP mass 0.35 and ctau 1e3 mm, on part 0 with 10000 total events. Here 100 output files will be generated with 1000 events each:
+
+![image](https://github.com/kerstinlovisa/ttalps_cms/assets/62760237/1b1a34df-71d2-4883-aa64-a3354a1167d1)
+
+Meaning the input name will be: `tta_mAlp-0p35GeV_ctau-1e3mm_nEvents-10000`
+
+And the output NanoAOD is given in `{specified output directory}/UL_NanoAOD/tta_mAlp-0p35GeV_ctau-1e3mm_nEvents-10000/` with files `tta_mAlp-0p35GeV_ctau-1e3mm_nEvents-10000_NanoAOD_{part}.root` with `{part}` = 0-99 with 1000 events each.
 
 ## Run more than one part of lhe files: 
 
