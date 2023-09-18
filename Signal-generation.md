@@ -11,6 +11,10 @@ Input arguments for`run_production.sh` and `run_production.sub` (in order first 
 * `ctau_0` = 0 for default lifetime from model, otherwise = ctau [mm]
 * `output-option` = LHE for LHE output only, = ROOT to run Pythia and get the output as ROOT file, = BOTH for both the LHE and ROOT files
 
+Example for creating ALP with mass 0.35 GeV and ctau 1e3 mm, with 10000 events and in LHE output:
+![image](https://github.com/kerstinlovisa/ttalps_cms/assets/62760237/333737f4-8db1-4c7b-96b8-90b7ef12f38f)
+
+
 Arguments in `run_production.py`:
 * `username`
 
